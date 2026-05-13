@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | ZeraSpend</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/ZeraSpend Logo v1.svg" />
+    <style>
+      /* ── Reset ── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      /* ── Google Font ── */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+      :root {
+        --bg:        #0b0f1a;
+        --surface:   #111827;
+        --border:    rgba(255,255,255,0.08);
+        --accent:    #6366f1;
+        --accent-2:  #8b5cf6;
+        --text:      #f9fafb;
+        --muted:     #9ca3af;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* ── Ambient glow ── */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 70% 55% at 50% -10%, rgba(99,102,241,0.25) 0%, transparent 70%),
+          radial-gradient(ellipse 50% 40% at 80% 110%, rgba(139,92,246,0.18) 0%, transparent 65%);
+        pointer-events: none;
+      }
+
+      /* ── Card ── */
+      .card {
+        position: relative;
+        text-align: center;
+        padding: 56px 48px 52px;
+        max-width: 520px;
+        width: 90%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(99,102,241,0.08);
+        animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(28px); }
+        to   { opacity: 1; transform: translateY(0);    }
+      }
+
+      /* ── 404 badge ── */
+      .badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: rgba(99,102,241,0.12);
+        border: 1px solid rgba(99,102,241,0.28);
+        border-radius: 999px;
+        padding: 5px 14px;
+        margin-bottom: 28px;
+      }
+
+      /* ── Headline ── */
+      h1 {
+        font-size: clamp(2.2rem, 7vw, 3.8rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #ffffff 30%, var(--accent-2) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+      }
+
+      p {
+        font-size: 1rem;
+        color: var(--muted);
+        line-height: 1.65;
+        margin-bottom: 36px;
+      }
+
+      /* ── Button ── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border: none;
+        border-radius: 10px;
+        padding: 14px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        box-shadow: 0 8px 28px rgba(99,102,241,0.35);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(99,102,241,0.5);
+        filter: brightness(1.06);
+      }
+
+      .btn:active { transform: translateY(0); }
+
+      /* ── Divider ── */
+      .divider {
+        width: 48px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border-radius: 99px;
+        margin: 0 auto 28px;
+      }
+
+      /* ── Quick links ── */
+      .links {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .links a {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        transition: color 0.15s, border-color 0.15s;
+      }
+
+      .links a:hover { color: var(--text); border-color: rgba(99,102,241,0.4); }
+
+      /* ── Responsive ── */
+      @media (max-width: 480px) {
+        .card { padding: 44px 28px 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" role="main">
+      <span class="badge">Error 404</span>
+      <h1>Page Not Found</h1>
+      <div class="divider"></div>
+      <p>
+        The page you're looking for doesn't exist or has been moved.<br />
+        Let's get you back on track.
+      </p>
+      <a href="/" class="btn" id="go-home-btn">
+        <!-- Arrow icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Home
+      </a>
+
+      <nav class="links" aria-label="Quick links">
+        <a href="/how-it-works" id="link-how-it-works">How It Works</a>
+        <a href="/pricing"      id="link-pricing">Pricing</a>
+        <a href="/contact"      id="link-contact">Contact</a>
+        <a href="/privacy"      id="link-privacy">Privacy</a>
+        <a href="/terms"        id="link-terms">Terms</a>
+      </nav>
+    </div>
+  </body>
+</html>

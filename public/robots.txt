@@ -1,0 +1,13 @@
+# ZeraSpend robots.txt
+# Allow all web crawlers full access
+
+User-agent: *
+Allow: /
+
+# Block crawling of internal/utility paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /.env
+
+# Sitemap location
+Sitemap: https://zeraspend.com/sitemap.xml
